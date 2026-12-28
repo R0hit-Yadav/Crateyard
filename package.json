@@ -5,6 +5,7 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "test": "node --test tests/content.test.mjs",
-    "check:rust": "node tests/rustc.mjs"
+    "check:rust": "node tests/rustc.mjs",
+    "check:crates": "node tests/crates.mjs"
   }
 }

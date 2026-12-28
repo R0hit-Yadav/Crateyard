@@ -16,7 +16,8 @@ Crateyard is a free Rust course that runs in the browser. It looks like a 3D con
 | **Practice** | 48 coding challenges with tests, hints and solutions |
 | **Review** | A deck that brings lesson questions back after 1, 3, 7, 16, 35 and 90 days |
 | **Games** | Crane operator (3D), Borrow inspector, Copy or move, Load order, Dead reckoning |
-| **Labs** | 9 interactive models: overflow, UTF-8, iterators, lifetimes, data races, async, Vec growth, reference counts, match |
+| **Labs** | 10 interactive models: overflow, UTF-8, iterators, lifetimes, data races, async, Vec growth, reference counts, threads, match |
+| **Libraries** | Detailed guides to popular crates such as serde, axum, sqlx, clap and tracing, with programs that really ran |
 | **Workbench** | An editor with a Rust runner. Share a program as a link |
 | **Cookbook** | 30 short recipes that use only the standard library |
 | **Reference** | 235 keywords, methods, commands and error codes |
@@ -41,6 +42,7 @@ npm start        # http://localhost:8000, needs Python 3
 ```sh
 npm test            # content is complete and matches the runner (Node 22 or newer)
 npm run check:rust  # compiles over 300 programs from the site with your rustc
+npm run check:crates  # compiles and runs the Libraries examples with the real crates
 ```
 
 Every push to `main` runs the tests. If they pass, the site is published to GitHub Pages from the `gh-pages` branch.
@@ -58,6 +60,6 @@ sw.js                    offline support
 vendor/                  three.js and fonts, with their licences
 ```
 
-To add a challenge or a recipe, edit the JSON file and run both test commands.
+To add a challenge or a recipe, edit the JSON file and run the tests. After editing a library example, `npm run check:crates -- --update` records its new output.
 
 Crateyard is an independent learning project. It is not affiliated with or endorsed by the Rust Foundation or the Rust Project.

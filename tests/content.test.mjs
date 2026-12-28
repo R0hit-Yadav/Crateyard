@@ -8,7 +8,7 @@ const root = new URL('../', import.meta.url);
 const read = f => readFileSync(new URL(f, root), 'utf8');
 const data = f => JSON.parse(read(`data/${f}.json`));
 const Runner = createRequire(import.meta.url)('../js/runner.js');
-const lessons = data('lessons'), practice = data('practice'), games = data('games'), cookbook = data('cookbook'), reference = data('reference');
+const lessons = data('lessons'), practice = data('practice'), games = data('games'), cookbook = data('cookbook'), reference = data('reference'), libraries = data('libraries');
 const unique = (xs, what) => assert.equal(new Set(xs).size, xs.length, `duplicate ${what}`);
 
 test('lessons: 14 per level, three valid questions each', () => {
@@ -52,6 +52,20 @@ test('games: Load order puzzles can be solved', () => {
 test('cookbook: editable recipes run in the page', () => {
   unique(cookbook.map(r => r.id), 'recipe');
   for (const r of cookbook.filter(r => r.live)) assert.equal(Runner.run(r.src).out, r.out, r.id);
+});
+
+test('libraries: guides are complete and link to real lessons', () => {
+  unique(libraries.map(l => l.slug), 'library');
+  for (const l of libraries) {
+    for (const k of ['group', 'one', 'use', 'not', 'add', 'ver']) assert.ok(l[k], `${l.slug}: ${k}`);
+    for (const s of l.learn) assert.ok(lessons.some(x => x.slug === s), `${l.slug}: lesson ${s}`);
+    assert.ok(l.traps.length >= 2, l.slug);
+    assert.equal(l.quiz.length, 3, l.slug);
+    for (const q of l.quiz) assert.ok(q.o.length === 3 && q.o[q.a] && q.e, `${l.slug}: ${q.q}`);
+    const code = l.blocks.filter(b => b.k === 'code');
+    assert.ok(code.length >= 2, l.slug);
+    for (const b of code) assert.ok(b.mode === 'check' || (b.mode === 'fail' ? b.err : b.out !== undefined), `${l.slug}: an example has no recorded output`);
+  }
 });
 
 test('reference entries are complete', () => { for (const r of reference) assert.ok(r.c && r.n && r.d, r.n); });
