@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crateyard Rust academy</title>
+<meta name="claude:search" content="Crateyard is an interactive course and playground for learning the Rust programming language, from beginner to pro. People read illustrated lessons, edit and run code in the page, step through memory diagrams, solve coding challenges, play four Rust games, search a reference and track progress. It looks like a 3D container harbour where every container on four ships is a lesson.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5.3.1/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-code@5.3.1/latin-400.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Crateyard, home"><i aria-hidden="true"></i>Crateyard</a>
+  <nav aria-label="Main"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#reference">Reference</a><a href="#projects">Projects</a></nav>
+  <div class="tools"><button id="find" class="icon" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><a class="xp" href="#progress" aria-label="Your progress"><b id="xp">0</b> points</a><claude-share></claude-share></div>
+</header>
+
+<main id="view" tabindex="-1">
+<div id="home">
+  <section class="hero">
+    <canvas id="sea" aria-hidden="true"></canvas>
+    <div class="hero-t">
+      <h1>Learn Rust, one crate at a time</h1>
+      <p>Each container in this harbour is a lesson. Read a little, run the code, break it, fix it, and work your way from your first <code>println!</code> to writing your own async runtime.</p>
+      <div class="row"><a class="btn big" id="go" href="#l-hello">Start lesson 1</a><a class="btn big ghost" href="#placement">Find my level</a></div>
+    </div>
+    <div id="tip" class="tip" hidden></div>
+  </section>
+  <section class="levels" aria-label="Choose your level"></section>
+  <section class="band taste">
+    <div class="wrap two">
+      <div>
+        <h2>See what the compiler sees</h2>
+        <p>Ownership is where most people get stuck. Here you watch it happen: step through the program and see who owns the text on the heap.</p>
+        <div id="taste-viz"></div>
+      </div>
+      <div>
+        <h2>Change it and run it</h2>
+        <p>A small Rust runner is built into the page. Edit the program, press Run, and read the errors. Try removing <code>mut</code>.</p>
+        <div id="taste-code"></div>
+      </div>
+    </div>
+  </section>
+  <section class="band play">
+    <div class="wrap">
+      <h2>Four games that build instinct</h2>
+      <div class="gamegrid" id="home-games"></div>
+    </div>
+  </section>
+  <section class="band truth">
+    <div class="wrap two">
+      <div>
+        <h2>Checked by the real compiler</h2>
+        <p>All Rust examples with a Run or compiler button were built with <code>rustc</code> 1.100.1 in edition 2024. The outputs and error messages you see are what it printed. The lessons also cover what changed in Rust 1.101, released on 24 December 2026.</p>
+      </div>
+      <div>
+        <h2>Honest about its limits</h2>
+        <p>The runner in this page knows a teaching subset of Rust. It finds many mistakes, but it is not a full type checker or borrow checker. Every example has a link to the official Rust Playground, which is.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="page" hidden></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fb">Crateyard</p>
+    <nav aria-label="Footer"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#reference">Reference</a><a href="#projects">Projects</a><a href="#progress">Progress</a></nav>
+    <p>Sources to read next to this course: <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a>, <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener">the standard library docs</a>, <a href="https://doc.rust-lang.org/reference/" target="_blank" rel="noopener">the Reference</a> and <a href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener">the Rustonomicon</a>.</p>
+    <p class="fine">An independent learning project. Not affiliated with or endorsed by the Rust Foundation or the Rust Project.</p>
+  </div>
+</footer>
+
+<dialog id="search" aria-label="Search"><form method="dialog"><input id="q" type="search" placeholder="Search lessons, challenges, methods, error codes" autocomplete="off" aria-label="Search"><button class="btn ghost">Close</button></form><div id="hits"></div></dialog>
+<aside id="mentor" class="mentor" hidden aria-label="Mentor"><header><h2>Mentor</h2><button class="btn ghost" id="mx">Close</button></header><div id="mlog" aria-live="polite"></div><form id="mform"><textarea id="mq" rows="2" placeholder="Ask about this page or your code" aria-label="Your question"></textarea><button class="btn">Ask</button></form></aside>
+<div id="toast" role="status"></div>
+
+<script src="js/viz.js"></script>
+<script src="js/runner.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="js/harbor.js"></script>
+<script>window.App && App.scene();</script>
+</body>
+</html>

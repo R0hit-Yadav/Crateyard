@@ -1,0 +1,791 @@
+{
+"inspector": [
+{
+"level": 1,
+"ok": true,
+"code": null,
+"src": "let a = 5;\nlet b = a;\nprintln!(\"{a} {b}\");",
+"why": "a is an integer, so it is copied."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0382",
+"src": "let a = String::from(\"tea\");\nlet b = a;\nprintln!(\"{a}\");",
+"why": "The String moved to b, so a can no longer be used."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0384",
+"src": "let n = 1;\nn += 1;\nprintln!(\"{n}\");",
+"why": "n was not declared with mut."
+},
+{
+"level": 1,
+"ok": true,
+"code": null,
+"src": "let n = \"7\";\nlet n: i32 = n.parse().unwrap();\nprintln!(\"{n}\");",
+"why": "Shadowing makes a new variable, and its type may differ."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0308",
+"src": "let ok = true;\nlet x = if ok { 1 } else { \"no\" };\nprintln!(\"{x}\");",
+"why": "The two branches of an if must have the same type."
+},
+{
+"level": 1,
+"ok": true,
+"code": null,
+"src": "let s = String::from(\"tea\");\nlet a = &s;\nlet b = &s;\nprintln!(\"{a} {b}\");",
+"why": "Any number of shared borrows may exist together."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0596",
+"src": "let v = vec![1, 2];\nlet r = &mut v;\nr.push(3);",
+"why": "You can only borrow mutably from a mut variable."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0277",
+"src": "let total = 3 + 1.5;\nprintln!(\"{total}\");",
+"why": "Rust never mixes integers and floats."
+},
+{
+"level": 1,
+"ok": true,
+"code": null,
+"src": "let a = String::from(\"tea\");\nlet b = a.clone();\nprintln!(\"{a} {b}\");",
+"why": "clone makes a second String, so both stay usable."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0382",
+"src": "let v = vec![1, 2, 3];\nfor x in v {\n    println!(\"{x}\");\n}\nprintln!(\"{}\", v.len());",
+"why": "The loop took ownership of v. Use &v to borrow it."
+},
+{
+"level": 1,
+"ok": true,
+"code": null,
+"src": "let v = vec![1, 2, 3];\nfor x in &v {\n    println!(\"{x}\");\n}\nprintln!(\"{}\", v.len());",
+"why": "The loop only borrowed v."
+},
+{
+"level": 1,
+"ok": false,
+"code": "E0004",
+"src": "let x: Option<i32> = Some(1);\nmatch x {\n    Some(n) => println!(\"{n}\"),\n}",
+"why": "None is not handled."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0502",
+"src": "let mut v = vec![1, 2, 3];\nlet first = &v[0];\nv.push(4);\nprintln!(\"{first}\");",
+"why": "first still borrows v when push needs to change it."
+},
+{
+"level": 2,
+"ok": true,
+"code": null,
+"src": "let mut v = vec![1, 2, 3];\nlet first = &v[0];\nprintln!(\"{first}\");\nv.push(4);",
+"why": "first is used for the last time before the push."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0499",
+"src": "let mut s = String::new();\nlet a = &mut s;\nlet b = &mut s;\na.push('x');\nb.push('y');",
+"why": "Two mutable borrows overlap."
+},
+{
+"level": 2,
+"ok": true,
+"code": null,
+"src": "let mut s = String::new();\nlet a = &mut s;\na.push('x');\nlet b = &mut s;\nb.push('y');",
+"why": "a is finished before b starts."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0597",
+"src": "let r;\n{\n    let x = 5;\n    r = &x;\n}\nprintln!(\"{r}\");",
+"why": "x is dropped at the brace while r still points to it."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0277",
+"src": "let s = String::from(\"tea\");\nlet c = s[0];",
+"why": "A String cannot be indexed with a number."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0382",
+"src": "let v = vec![1];\ndrop(v);\nprintln!(\"{v:?}\");",
+"why": "Passing the vector to drop moved it."
+},
+{
+"level": 2,
+"ok": true,
+"code": null,
+"src": "let n = 10;\nlet add = |x: i32| x + n;\nprintln!(\"{} {n}\", add(1));",
+"why": "The closure borrows n, and shared borrows may overlap."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0506",
+"src": "let mut n = 10;\nlet show = || println!(\"{n}\");\nn = 11;\nshow();",
+"why": "The closure still borrows n when n is assigned."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0507",
+"src": "let v = vec![String::from(\"a\")];\nlet s = v[0];",
+"why": "You cannot move a String out of a Vec by index."
+},
+{
+"level": 2,
+"ok": true,
+"code": null,
+"src": "let name = Some(String::from(\"Orca\"));\nlet short = name.as_deref().unwrap_or(\"none\");\nprintln!(\"{short} {name:?}\");",
+"why": "as_deref turns Option<String> into Option<&str> without moving it."
+},
+{
+"level": 2,
+"ok": false,
+"code": "E0284",
+"src": "let n = \"5\".parse().unwrap();",
+"why": "Nothing says which type to parse into."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0373",
+"src": "let v = vec![1];\nlet h = std::thread::spawn(|| println!(\"{v:?}\"));\nh.join().unwrap();",
+"why": "The thread may outlive v. It needs move."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0277",
+"src": "let n = std::rc::Rc::new(1);\nstd::thread::spawn(move || println!(\"{n}\"));",
+"why": "Rc is not Send, so it cannot go to another thread."
+},
+{
+"level": 3,
+"ok": true,
+"code": null,
+"src": "let c = std::cell::RefCell::new(1);\nlet a = c.borrow_mut();\nlet b = c.borrow_mut();\nprintln!(\"{a} {b}\");",
+"why": "It compiles. Beware: it panics at run time, because the borrows overlap."
+},
+{
+"level": 3,
+"ok": true,
+"code": null,
+"src": "let mut a = [1, 2, 3, 4];\nlet (x, y) = a.split_at_mut(2);\nx[0] = y[1];\nprintln!(\"{a:?}\");",
+"why": "split_at_mut returns two halves that do not overlap."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0499",
+"src": "let mut a = [1, 2];\nlet x = &mut a[0];\nlet y = &mut a[1];\nstd::mem::swap(x, y);",
+"why": "The compiler does not reason about different indexes."
+},
+{
+"level": 3,
+"ok": true,
+"code": null,
+"src": "let mut p = (1, 2);\nlet (a, b) = (&mut p.0, &mut p.1);\nstd::mem::swap(a, b);\nprintln!(\"{p:?}\");",
+"why": "Destructuring a struct or tuple borrows each field separately."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0382",
+"src": "let name = String::from(\"Orca\");\nlet f = move || name.len();\nprintln!(\"{} {name}\", f());",
+"why": "move put name inside the closure."
+},
+{
+"level": 3,
+"ok": true,
+"code": null,
+"src": "let b = (1, String::from(\"tea\"));\nlet s = b.1;\nprintln!(\"{} {s}\", b.0);",
+"why": "A partial move: b.1 was moved out, but b.0 is still there."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0716",
+"src": "let s: &str = String::from(\"tea\").as_str();\nprintln!(\"{s}\");",
+"why": "The temporary String is dropped at the end of its line."
+},
+{
+"level": 3,
+"ok": false,
+"code": "E0133",
+"src": "let n = 5;\nlet p = &raw const n;\nprintln!(\"{}\", *p);",
+"why": "Reading through a raw pointer needs an unsafe block."
+}
+],
+"sorter": [
+{
+"t": "i32",
+"copy": true,
+"why": "Plain number"
+},
+{
+"t": "bool",
+"copy": true,
+"why": "Plain value"
+},
+{
+"t": "char",
+"copy": true,
+"why": "Four plain bytes"
+},
+{
+"t": "f64",
+"copy": true,
+"why": "Plain number"
+},
+{
+"t": "String",
+"copy": false,
+"why": "Owns text on the heap"
+},
+{
+"t": "Vec<u8>",
+"copy": false,
+"why": "Owns a heap buffer"
+},
+{
+"t": "&str",
+"copy": true,
+"why": "A shared reference can be copied"
+},
+{
+"t": "&String",
+"copy": true,
+"why": "A shared reference can be copied"
+},
+{
+"t": "&mut i32",
+"copy": false,
+"why": "Mutable references are unique"
+},
+{
+"t": "(i32, bool)",
+"copy": true,
+"why": "Every part is Copy"
+},
+{
+"t": "(i32, String)",
+"copy": false,
+"why": "One part owns heap data"
+},
+{
+"t": "[u8; 4]",
+"copy": true,
+"why": "An array of Copy items"
+},
+{
+"t": "[String; 2]",
+"copy": false,
+"why": "An array of owners"
+},
+{
+"t": "Option<u32>",
+"copy": true,
+"why": "Its content is Copy"
+},
+{
+"t": "Option<String>",
+"copy": false,
+"why": "Its content is not Copy"
+},
+{
+"t": "Box<i32>",
+"copy": false,
+"why": "A box owns its heap memory"
+},
+{
+"t": "Rc<i32>",
+"copy": false,
+"why": "Clone it to add an owner"
+},
+{
+"t": "()",
+"copy": true,
+"why": "Unit has no data"
+},
+{
+"t": "usize",
+"copy": true,
+"why": "Plain number"
+},
+{
+"t": "Cell<u32>",
+"copy": false,
+"why": "Cell is not Copy, even with a Copy value"
+},
+{
+"t": "Duration",
+"copy": true,
+"why": "Just two numbers inside"
+},
+{
+"t": "Range<i32>",
+"copy": false,
+"why": "It is an iterator, so it is deliberately not Copy"
+},
+{
+"t": "fn(i32) -> i32",
+"copy": true,
+"why": "A function pointer is an address"
+},
+{
+"t": "&[u8]",
+"copy": true,
+"why": "A shared slice reference"
+},
+{
+"t": "HashMap<u8, u8>",
+"copy": false,
+"why": "Owns its table"
+},
+{
+"t": "*const u8",
+"copy": true,
+"why": "Raw pointers are plain addresses"
+},
+{
+"t": "Result<u8, bool>",
+"copy": true,
+"why": "Both sides are Copy"
+},
+{
+"t": "Mutex<u8>",
+"copy": false,
+"why": "Copying a lock would make no sense"
+}
+],
+"order": [
+{
+"title": "Count down",
+"level": 1,
+"lines": [
+"fn main() {",
+"    let mut n = 3;",
+"    while n > 0 {",
+"        println!(\"{n}\");",
+"        n -= 1;",
+"    }",
+"    println!(\"go\");",
+"}"
+],
+"extra": [
+"    n = n;"
+],
+"out": "3\n2\n1\ngo\n"
+},
+{
+"title": "Borrow, then change",
+"level": 1,
+"lines": [
+"fn main() {",
+"    let mut cargo = vec![\"tea\"];",
+"    let first = &cargo[0];",
+"    println!(\"{first}\");",
+"    cargo.push(\"silk\");",
+"    println!(\"{}\", cargo.len());",
+"}"
+],
+"extra": [
+"    let cargo = first;"
+],
+"out": "tea\n2\n"
+},
+{
+"title": "Unwrap with care",
+"level": 1,
+"lines": [
+"fn main() {",
+"    let text = \"42\";",
+"    if let Ok(n) = text.parse::<i32>() {",
+"        println!(\"{}\", n + 1);",
+"    } else {",
+"        println!(\"not a number\");",
+"    }",
+"}"
+],
+"extra": [
+"        println!(\"{}\", text + 1);"
+],
+"out": "43\n"
+},
+{
+"title": "A struct with a method",
+"level": 2,
+"lines": [
+"struct Tank { fuel: u32 }",
+"impl Tank {",
+"    fn burn(&mut self, n: u32) {",
+"        self.fuel -= n;",
+"    }",
+"}",
+"fn main() {",
+"    let mut t = Tank { fuel: 10 };",
+"    t.burn(4);",
+"    println!(\"{}\", t.fuel);",
+"}"
+],
+"extra": [
+"    let t = Tank { fuel: 10 };"
+],
+"out": "6\n"
+},
+{
+"title": "Count the letters",
+"level": 2,
+"lines": [
+"use std::collections::BTreeMap;",
+"fn main() {",
+"    let mut counts: BTreeMap<char, i32> = BTreeMap::new();",
+"    for c in \"abba\".chars() {",
+"        *counts.entry(c).or_insert(0) += 1;",
+"    }",
+"    println!(\"{counts:?}\");",
+"}"
+],
+"extra": [
+"        counts.insert(c, 1);"
+],
+"out": "{'a': 2, 'b': 2}\n"
+},
+{
+"title": "Stop at the first error",
+"level": 2,
+"lines": [
+"fn total(line: &str) -> Result<i32, std::num::ParseIntError> {",
+"    let mut sum = 0;",
+"    for part in line.split('+') {",
+"        sum += part.parse::<i32>()?;",
+"    }",
+"    Ok(sum)",
+"}",
+"fn main() {",
+"    println!(\"{:?}\", total(\"1+2+3\"));",
+"}"
+],
+"extra": [
+"    sum"
+],
+"out": "Ok(6)\n"
+},
+{
+"title": "An iterator of your own",
+"level": 3,
+"lines": [
+"struct Doubler(u32);",
+"impl Iterator for Doubler {",
+"    type Item = u32;",
+"    fn next(&mut self) -> Option<u32> {",
+"        let now = self.0;",
+"        self.0 *= 2;",
+"        Some(now)",
+"    }",
+"}",
+"fn main() {",
+"    println!(\"{:?}\", Doubler(1).take(5).collect::<Vec<_>>());",
+"}"
+],
+"extra": [
+"        None"
+],
+"out": "[1, 2, 4, 8, 16]\n"
+},
+{
+"title": "Shared and changeable",
+"level": 3,
+"lines": [
+"use std::cell::RefCell;",
+"use std::rc::Rc;",
+"fn main() {",
+"    let log = Rc::new(RefCell::new(String::new()));",
+"    let copy = Rc::clone(&log);",
+"    copy.borrow_mut().push_str(\"tide\");",
+"    println!(\"{}\", log.borrow());",
+"}"
+],
+"extra": [
+"    log.push_str(\"tide\");"
+],
+"out": "tide\n"
+}
+],
+"crane": [
+{
+"title": "First moves",
+"level": 1,
+"steps": [
+{
+"a": [
+"new",
+"a"
+],
+"code": "let a = String::from(\"tea\");",
+"note": "A new String. Lower a crate onto pad a."
+},
+{
+"a": [
+"move",
+"a",
+"b"
+],
+"code": "let b = a;",
+"note": "String is not Copy, so ownership moves. Pad a is empty now."
+},
+{
+"a": [
+"drop",
+"b"
+],
+"code": "drop(b);",
+"note": "b owned the crate, so dropping b frees it."
+}
+]
+},
+{
+"title": "Copies are cheap",
+"level": 1,
+"steps": [
+{
+"a": [
+"newc",
+"x",
+"7"
+],
+"code": "let x = 7;",
+"note": "An i32 is a small plain value."
+},
+{
+"a": [
+"copy",
+"x",
+"y"
+],
+"code": "let y = x;",
+"note": "i32 is Copy. Both pads hold a 7."
+},
+{
+"a": [
+"copy",
+"x",
+"z"
+],
+"code": "let z = x;",
+"note": "Copying again is fine. x was never moved."
+}
+]
+},
+{
+"title": "Look, don't take",
+"level": 1,
+"steps": [
+{
+"a": [
+"new",
+"ship"
+],
+"code": "let ship = String::from(\"Orca\");",
+"note": "The owner is ship."
+},
+{
+"a": [
+"borrow",
+"ship",
+"r"
+],
+"code": "let r = &ship;",
+"note": "A shared borrow. The crate stays on its pad."
+},
+{
+"a": [
+"borrow",
+"ship",
+"q"
+],
+"code": "let q = &ship;",
+"note": "Many shared borrows may exist together."
+}
+]
+},
+{
+"title": "Use after move",
+"level": 1,
+"steps": [
+{
+"a": [
+"new",
+"a"
+],
+"code": "let a = String::from(\"silk\");",
+"note": "One owner: a."
+},
+{
+"a": [
+"move",
+"a",
+"b"
+],
+"code": "let b = a;",
+"note": "Moved to b."
+},
+{
+"a": [
+"reject"
+],
+"code": "let c = a;",
+"note": "a was moved. Using it again is error E0382."
+}
+]
+},
+{
+"title": "Clone on purpose",
+"level": 2,
+"steps": [
+{
+"a": [
+"new",
+"a"
+],
+"code": "let mut a = vec![1, 2];",
+"note": "A Vec owns its items."
+},
+{
+"a": [
+"copy",
+"a",
+"b"
+],
+"code": "let b = a.clone();",
+"note": "clone makes a second crate with its own memory."
+},
+{
+"a": [
+"mut",
+"a",
+"m"
+],
+"code": "let m = &mut a;",
+"note": "b is a separate crate, so nothing stops a mutable borrow of a."
+}
+]
+},
+{
+"title": "One writer only",
+"level": 2,
+"steps": [
+{
+"a": [
+"new",
+"v"
+],
+"code": "let mut v = vec![1, 2];",
+"note": "v owns the list."
+},
+{
+"a": [
+"mut",
+"v",
+"w"
+],
+"code": "let w = &mut v;",
+"note": "An exclusive borrow."
+},
+{
+"a": [
+"reject"
+],
+"code": "let r = &v; w.push(3);",
+"note": "w is still in use, so no other borrow is allowed. Error E0502."
+}
+]
+},
+{
+"title": "Last use ends the loan",
+"level": 2,
+"steps": [
+{
+"a": [
+"new",
+"v"
+],
+"code": "let mut v = vec![1];",
+"note": "v owns the list."
+},
+{
+"a": [
+"borrow",
+"v",
+"r"
+],
+"code": "let r = &v;",
+"note": "Shared borrow."
+},
+{
+"a": [
+"drop",
+"v"
+],
+"code": "println!(\"{r:?}\"); drop(v);",
+"note": "r is used for the last time, then v is dropped. That is fine."
+}
+]
+},
+{
+"title": "Rc keeps count",
+"level": 3,
+"steps": [
+{
+"a": [
+"new",
+"a"
+],
+"code": "let a = Rc::new(5);",
+"note": "One owner, count 1."
+},
+{
+"a": [
+"borrow",
+"a",
+"b"
+],
+"code": "let b = Rc::clone(&a);",
+"note": "Not a new crate: b points to the same one. In this yard a cable shows it. The count is 2."
+},
+{
+"a": [
+"borrow",
+"a",
+"c"
+],
+"code": "let c = Rc::clone(&a);",
+"note": "Still the same crate. The count is 3."
+}
+]
+}
+]
+}
