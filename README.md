@@ -17,7 +17,7 @@ Crateyard is a free Rust course that runs in the browser. It looks like a 3D con
 | **Review** | A deck that brings lesson questions back after 1, 3, 7, 16, 35 and 90 days |
 | **Games** | Crane operator (3D), Borrow inspector, Copy or move, Load order, Dead reckoning |
 | **Labs** | 10 interactive models: overflow, UTF-8, iterators, lifetimes, data races, async, Vec growth, reference counts, threads, match |
-| **Libraries** | Detailed guides to popular crates such as serde, axum, sqlx, clap and tracing, with programs that really ran |
+| **Libraries** | 16 detailed guides to popular crates: tokio, rayon, crossbeam, dashmap, serde, regex, chrono, itertools, rand, anyhow, thiserror, tracing, clap, reqwest, axum and sqlx. Every program was compiled, and nearly all show their recorded output |
 | **Workbench** | An editor with a Rust runner. Share a program as a link |
 | **Cookbook** | 30 short recipes that use only the standard library |
 | **Reference** | 235 keywords, methods, commands and error codes |

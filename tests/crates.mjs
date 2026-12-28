@@ -33,7 +33,8 @@ await Promise.all(good.filter(j => j.b.mode === 'ext' && !broken.has(j.name)).ma
 for (const j of bad) {
   write(j);
   const r = await exec('cargo', [...chain, 'check', '--locked', '--example', j.name]);
-  const text = r.err.slice(Math.max(0, r.err.search(/^error/m))).split(/\n(?:error: could not|error: aborting|For more|warning: build)/)[0].trimEnd();
+  const text = r.err.slice(Math.max(0, r.err.search(/^error/m))).split(/\n(?:error: could not|error: aborting|For more|warning: build)/)[0].trimEnd()
+    .replaceAll(/\S*\/registry\/src\/[^/]+\//g, '').replaceAll(`examples/${j.name}.rs`, 'src/main.rs'); // no paths of this computer on the site
   if (!r.code) problems.push(`${j.name}: compiles, but should not`);
   else if (update) j.b.err = text;
   else if (/^error.*/.exec(text)[0] !== /^error.*/.exec(j.b.err)[0]) problems.push(`${j.name}: another error: ${text.split('\n')[0]}`);

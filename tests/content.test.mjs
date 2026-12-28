@@ -68,6 +68,8 @@ test('libraries: guides are complete and link to real lessons', () => {
   }
 });
 
+test('no file path of a private computer ends up in the content', () => { for (const f of ['lessons', 'practice', 'games', 'cookbook', 'reference', 'libraries']) assert.doesNotMatch(read(`data/${f}.json`), /\/home\/|\/Users\//, f); });
+
 test('reference entries are complete', () => { for (const r of reference) assert.ok(r.c && r.n && r.d, r.n); });
 
 test('every file the page or the service worker needs is in the repository', () => {
