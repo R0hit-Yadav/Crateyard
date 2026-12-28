@@ -3,7 +3,7 @@
 const CACHE = 'crateyard-1';
 const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest',
   'js/viz.js', 'js/runner.js', 'js/games.js', 'js/app.js', 'js/harbor.js', 'vendor/three.min.js',
-  'data/lessons.json', 'data/practice.json', 'data/reference.json', 'data/games.json',
+  'data/lessons.json', 'data/practice.json', 'data/reference.json', 'data/games.json', 'data/cookbook.json',
   'vendor/fonts/big-shoulders-800.woff2', 'vendor/fonts/barlow-400.woff2', 'vendor/fonts/barlow-600.woff2', 'vendor/fonts/fira-code-400.woff2',
   'icons/icon.svg'];
 

@@ -24,7 +24,7 @@
 <a class="skip" href="#view">Skip to content</a>
 <header class="top">
   <a class="brand" href="#home" aria-label="Crateyard, home"><i aria-hidden="true"></i>Crateyard</a>
-  <nav aria-label="Main"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#reference">Reference</a><a href="#projects">Projects</a></nav>
+  <nav aria-label="Main"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#review">Review</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#workbench">Workbench</a><a href="#cookbook">Cookbook</a><a href="#reference">Reference</a><a href="#projects">Projects</a></nav>
   <div class="tools"><button id="find" class="icon" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><a class="xp" href="#progress" aria-label="Your progress"><b id="xp">0</b> points</a><button id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button><button id="share" class="icon" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8 12 3.5 16.5 8M5 13v7h14v-7"/></svg></button></div>
 </header>
 
@@ -56,15 +56,22 @@
   </section>
   <section class="band play">
     <div class="wrap">
-      <h2>Four games that build instinct</h2>
+      <h2>Five games that build instinct</h2>
       <div class="gamegrid" id="home-games"></div>
+    </div>
+  </section>
+  <section class="band tools3">
+    <div class="wrap three">
+      <div><h2>Keep what you learn</h2><p>Finished lessons go into a review deck. It asks you again after a day, then three days, then a week, until it sticks.</p><a class="btn" href="#review">Open the deck</a></div>
+      <div><h2>Try your own idea</h2><p>The Workbench is an empty editor with the runner attached. Send a friend a link and the program travels inside it.</p><a class="btn" href="#workbench">Open the Workbench</a></div>
+      <div><h2>Look up how</h2><p>The Cookbook answers everyday questions: sort by a field, read a file by line, collect results from threads.</p><a class="btn" href="#cookbook">Open the Cookbook</a></div>
     </div>
   </section>
   <section class="band truth">
     <div class="wrap two">
       <div>
         <h2>Checked by the real compiler</h2>
-        <p>All Rust examples with a Run or compiler button were built with <code>rustc</code> 1.100.1 in edition 2024. The outputs and error messages you see are what it printed. The lessons also cover what changed in Rust 1.101, released on 24 December 2026.</p>
+        <p>All Rust examples with a Run or compiler button were built with <code>rustc</code> in edition 2024: the lessons with 1.100.1, the Cookbook, Dead reckoning and the newest challenges with 1.98.1. The outputs and error messages you see are what it printed. The lessons also cover what changed in Rust 1.101, released on 24 December 2026.</p>
       </div>
       <div>
         <h2>Honest about its limits</h2>
@@ -79,13 +86,13 @@
 <footer>
   <div class="wrap">
     <p class="fb">Crateyard</p>
-    <nav aria-label="Footer"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#reference">Reference</a><a href="#projects">Projects</a><a href="#progress">Progress</a></nav>
+    <nav aria-label="Footer"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#review">Review</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#workbench">Workbench</a><a href="#cookbook">Cookbook</a><a href="#reference">Reference</a><a href="#projects">Projects</a><a href="#progress">Progress</a></nav>
     <p>Sources to read next to this course: <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a>, <a href="https://doc.rust-lang.org/std/" target="_blank" rel="noopener">the standard library docs</a>, <a href="https://doc.rust-lang.org/reference/" target="_blank" rel="noopener">the Reference</a> and <a href="https://doc.rust-lang.org/nomicon/" target="_blank" rel="noopener">the Rustonomicon</a>.</p>
     <p class="fine">An independent learning project. Not affiliated with or endorsed by the Rust Foundation or the Rust Project.</p>
   </div>
 </footer>
 
-<dialog id="search" aria-label="Search"><form method="dialog"><input id="q" type="search" placeholder="Search lessons, challenges, methods, error codes" autocomplete="off" aria-label="Search"><button class="btn ghost">Close</button></form><div id="hits"></div></dialog>
+<dialog id="search" aria-label="Search"><form method="dialog"><input id="q" type="search" placeholder="Search lessons, recipes, challenges, methods, error codes" autocomplete="off" aria-label="Search"><button class="btn ghost">Close</button></form><div id="hits"></div></dialog>
 <aside id="mentor" class="mentor" hidden aria-label="Mentor"><header><h2>Mentor</h2><button class="btn ghost" id="mx">Close</button></header><div id="mlog" aria-live="polite"></div><form id="mform"><textarea id="mq" rows="2" placeholder="Ask about this page or your code" aria-label="Your question"></textarea><button class="btn">Ask</button></form></aside>
 <div id="toast" role="status"></div>
 
