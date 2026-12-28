@@ -3,13 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Crateyard Rust academy</title>
-<meta name="claude:search" content="Crateyard is an interactive course and playground for learning the Rust programming language, from beginner to pro. People read illustrated lessons, edit and run code in the page, step through memory diagrams, solve coding challenges, play four Rust games, search a reference and track progress. It looks like a 3D container harbour where every container on four ships is a lesson.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/big-shoulders-display@5.3.1/latin-800.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-600.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fira-code@5.3.1/latin-400.css">
+<meta name="description" content="Learn Rust from your first println! to unsafe code and async runtimes. 56 lessons, coding challenges, games and labs that run in your browser, in a 3D container harbour.">
+<meta name="theme-color" content="#0b6670">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crateyard: learn Rust, one crate at a time">
+<meta property="og:description" content="Learn Rust from your first println! to unsafe code and async runtimes. 56 lessons, coding challenges, games and labs that run in your browser, in a 3D container harbour.">
+<meta property="og:url" content="https://r0hit-yadav.github.io/Crateyard/">
+<meta property="og:image" content="https://r0hit-yadav.github.io/Crateyard/icons/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="vendor/fonts/big-shoulders-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { const t = localStorage.getItem('crateyard-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { }</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +25,7 @@
 <header class="top">
   <a class="brand" href="#home" aria-label="Crateyard, home"><i aria-hidden="true"></i>Crateyard</a>
   <nav aria-label="Main"><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#games">Games</a><a href="#labs">Labs</a><a href="#reference">Reference</a><a href="#projects">Projects</a></nav>
-  <div class="tools"><button id="find" class="icon" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><a class="xp" href="#progress" aria-label="Your progress"><b id="xp">0</b> points</a><claude-share></claude-share></div>
+  <div class="tools"><button id="find" class="icon" aria-label="Search everything"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><a class="xp" href="#progress" aria-label="Your progress"><b id="xp">0</b> points</a><button id="theme" class="icon" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></button><button id="share" class="icon" aria-label="Share this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8 12 3.5 16.5 8M5 13v7h14v-7"/></svg></button></div>
 </header>
 
 <main id="view" tabindex="-1">
@@ -85,7 +93,7 @@
 <script src="js/runner.js"></script>
 <script src="js/games.js"></script>
 <script src="js/app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script src="js/harbor.js"></script>
 <script>window.App && App.scene();</script>
 </body>

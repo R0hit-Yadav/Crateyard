@@ -132,7 +132,7 @@ function route(first) {
   if (!L.length) return; const h = location.hash.slice(1), hm = !h || h === 'home' || h === 'view'; if (h === 'view') return; $('#home').hidden = !hm; const pg = page(); pg.hidden = hm; pg.innerHTML = ''; pg.onchange = null; V.live = null; V.ctx = null; clearTimeout(V.t); let m, t = 'Crateyard Rust academy', nav = h.split('-')[0];
   if (hm) home(); else if ((m = /^l-(.+)$/.exec(h))) { V.lesson(m[1]); nav = 'learn'; } else if ((m = /^p-(.+)$/.exec(h))) { V.challenge(m[1]); nav = 'practice'; } else if ((m = /^g-(.+)$/.exec(h))) { V.game(m[1]); nav = 'games'; } else if (nav === 'learn') V.learn(); else if (V[h] && ['practice', 'games', 'labs', 'reference', 'projects', 'placement', 'progress'].includes(h)) V[h](); else { $('#home').hidden = false; pg.hidden = true; home(); }
   const h1 = !hm && $('h1', pg); document.title = h1 ? `${h1.textContent} | Crateyard` : t; $$('.top nav a').forEach(a => a.getAttribute('href') === '#' + nav ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (first !== true) { $('#view').focus({ preventScroll: true }); }
-  const ship = /^learn-(\w+)$/.exec(h), to = ship && $(`#ship-${LV.findIndex(v => v.n.toLowerCase() === ship[1]) + 1}`); if (to) to.scrollIntoView(); else if (first !== true || !hm) scrollTo(0, 0);
+  const ship = /^learn-(\w+)$/.exec(h), to = ship && $(`#ship-${LV.findIndex(v => v.n.toLowerCase() === ship[1]) + 1}`); if (to) to.scrollIntoView(); else scrollTo(0, 0);
 }
 
 /* ---------- search ---------- */
@@ -141,6 +141,14 @@ function search() {
   const plain = x => x._t || (x._t = (x.title + ' ' + x.summary + ' ' + x.blocks.map(b => b.k === 'html' ? b.h.replace(/<[^>]+>/g, ' ') : b.src || b.code || '').join(' ')).toLowerCase());
   const find = () => { const s = q.value.trim().toLowerCase(); if (!s) { hits.innerHTML = '<p style="margin-top:14px">Type a word such as <b>closure</b>, <b>E0382</b> or <b>split_once</b>.</p>'; return; } const a = []; R.filter(r => r.n.toLowerCase().includes(s)).slice(0, 5).forEach(r => a.push([0, '#reference', r.n, r.d, r.n])); L.forEach(x => { const t = x.title.toLowerCase().includes(s); if (t || plain(x).includes(s)) a.push([t ? -1 : 1, '#l-' + x.slug, x.title, `${LV[x.level - 1].n} lesson. ${x.summary}`]); }); P.filter(c => (c.title + c.topic + c.prompt).toLowerCase().includes(s)).forEach(c => a.push([1.5, '#p-' + c.id, c.title, `Challenge, ${c.topic}`])); a.sort((x, y) => x[0] - y[0]); hits.innerHTML = a.slice(0, 14).map(x => `<a href="${x[1]}" ${x[4] ? `data-r="${esc(x[4]).replace(/"/g, '&quot;')}"` : ''}><b>${esc(x[2])}</b><small>${esc(x[3])}</small></a>`).join('') || '<p style="margin-top:14px">No match. Try a shorter word.</p>'; };
   q.oninput = find; hits.onclick = e => { const a = e.target.closest('a'); if (!a) return; d.close(); if (a.dataset.r) setTimeout(() => { const i = $('#rq'); if (i) { i.value = a.dataset.r; i.dispatchEvent(new Event('input')); } }, 60); }; d.addEventListener('click', e => { if (e.target === d) d.close(); }); $('form', d).addEventListener('submit', e => { if (e.submitter && e.submitter.tagName === 'BUTTON' && document.activeElement === q) { e.preventDefault(); const a = $('a', hits); a && a.click(); } });
+}
+
+/* ---------- theme and sharing ---------- */
+function chrome() {
+  const root = document.documentElement, sysDark = matchMedia('(prefers-color-scheme: dark)');
+  $('#theme').onclick = () => { const now = root.dataset.theme || (sysDark.matches ? 'dark' : 'light'), next = now === 'dark' ? 'light' : 'dark'; root.dataset.theme = next; try { localStorage.setItem('crateyard-theme', next); } catch (e) { } };
+  $('#share').onclick = async () => { const d = { title: document.title, url: location.href }; try { if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share(d); await navigator.clipboard.writeText(d.url); toast('Link copied'); } catch (e) { if (e.name !== 'AbortError') toast('Copy the link from the address bar'); } };
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
 }
 
 /* ---------- account storage and mentor, when the host offers them ---------- */
@@ -160,7 +168,7 @@ function setupMentor() {
 
 /* ---------- start ---------- */
 const get = f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
-const ready = Promise.all(['lessons', 'practice', 'reference', 'games'].map(get)).then(([a, b, c, d]) => { L = a; P = b; R = c; D = d; xp(); search(); addEventListener('hashchange', route); route(true); extras(); }).catch(e => { console.error(e); $('#home').hidden = true; page().hidden = false; page().innerHTML = '<p class="load">The course files did not load. Check your connection and reload the page.</p>'; });
+const ready = Promise.all(['lessons', 'practice', 'reference', 'games'].map(get)).then(([a, b, c, d]) => { L = a; P = b; R = c; D = d; xp(); search(); chrome(); addEventListener('hashchange', route); route(true); extras(); }).catch(e => { console.error(e); $('#home').hidden = true; page().hidden = false; page().innerHTML = '<p class="load">The course files did not load. Check your connection and reload the page.</p>'; });
 return {
   async scene() { await ready; if (!window.THREE || !L.length) return; if (V.live && V.live.ready) V.live.ready(); const tip = $('#tip'); try { await Promise.race([document.fonts.load('800 40px "Big Shoulders Display"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) { } try { scene = Harbor.home($('#sea'), L, s => !!S.done[s], x => { location.hash = 'l-' + x.slug; }, (x, X, Y) => { tip.hidden = !x; if (x) { tip.textContent = x.title; const w = $('.hero').clientWidth, o = $('#sea'); tip.style.left = Math.min(w - 110, Math.max(110, X + o.offsetLeft)) + 'px'; tip.style.top = Y + o.offsetTop + 'px'; } }); } catch (e) { console.warn('3D is not available', e); } },
   get _scene() { return scene; }
