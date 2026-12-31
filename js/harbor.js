@@ -105,6 +105,7 @@ function home(canvas, lessons, isDone, onOpen, onHover) {
   canvas.addEventListener('pointerleave', () => { hot = null; tx = ty = 0; onHover(null); });
   canvas.addEventListener('click', e => { const o = pick(e); if (o) onOpen(o.userData.lesson); });
   const seen = new IntersectionObserver(([e]) => { live = e.isIntersecting; kick(); }); seen.observe(canvas);
+  canvas.addEventListener('webglcontextrestored', () => { r.shadowMap.needsUpdate = true; kick(); });
   const ro = new ResizeObserver(() => { size(); if (w) { draw(performance.now()); kick(); } }); ro.observe(canvas);
   const mo = new MutationObserver(() => { theme(); kick(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); kick(); });

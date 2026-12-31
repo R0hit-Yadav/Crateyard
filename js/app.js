@@ -229,7 +229,10 @@ function setupMentor() {
 const get = f => fetch('data/' + f + '.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); });
 const ready = Promise.all(['lessons', 'practice', 'reference', 'games', 'cookbook', 'libraries'].map(get)).then(([a, b, c, d, k, l]) => { B = l; L = a; P = b; R = c; D = d; K = k; xp(); search(); chrome(); addEventListener('hashchange', route); route(true); extras(); }).catch(e => { console.error(e); $('#home').hidden = true; page().hidden = false; page().innerHTML = '<p class="load">The course files did not load. Check your connection and reload the page.</p>'; });
 return {
-  async scene() { await ready; if (!window.THREE || !L.length) return; if (V.live && V.live.ready) V.live.ready(); const tip = $('#tip'); try { await Promise.race([document.fonts.load('800 40px "Big Shoulders Display"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) { } try { scene = Harbor.home($('#sea'), L, s => !!S.done[s], x => { location.hash = 'l-' + x.slug; }, (x, X, Y) => { tip.hidden = !x; if (x) { tip.textContent = x.title; const w = $('.hero').clientWidth, o = $('#sea'); tip.style.left = Math.min(w - 110, Math.max(110, X + o.offsetLeft)) + 'px'; tip.style.top = Y + o.offsetTop + 'px'; } }); } catch (e) { console.warn('3D is not available', e); } },
+  async scene() { await ready; if (!L.length) return;
+    const flat = on => { $('.hero').classList.toggle('flat', on); $('#flat').hidden = !on; }; if (!window.THREE || !window.Harbor) return flat(true);
+    $('#sea').addEventListener('webglcontextlost', () => flat(true)); $('#sea').addEventListener('webglcontextrestored', () => flat(false));
+    if (V.live && V.live.ready) V.live.ready(); const tip = $('#tip'); try { await Promise.race([document.fonts.load('800 40px "Big Shoulders Display"'), new Promise(r => setTimeout(r, 1500))]); } catch (e) { } try { scene = Harbor.home($('#sea'), L, s => !!S.done[s], x => { location.hash = 'l-' + x.slug; }, (x, X, Y) => { tip.hidden = !x; if (x) { tip.textContent = x.title; const w = $('.hero').clientWidth, o = $('#sea'); tip.style.left = Math.min(w - 110, Math.max(110, X + o.offsetLeft)) + 'px'; tip.style.top = Y + o.offsetTop + 'px'; } }); } catch (e) { console.warn('3D is not available', e); flat(true); } },
   get _scene() { return scene; }
 };
 })();
